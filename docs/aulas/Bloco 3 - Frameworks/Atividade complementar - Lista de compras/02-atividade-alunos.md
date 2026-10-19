@@ -1,6 +1,6 @@
-# Atividade complementar — Lista de compras
+# Avaliação — Lista de compras
 
-**PEND — Programação Front-End** · individual · 45 a 50 minutos · nota pelo checklist
+**PEND — Programação Front-End** · individual ·
 
 ---
 
@@ -61,9 +61,7 @@ export default App;
 ```jsx
 function ItemLista({ texto }) {
   return (
-    <div className="border border-gray-200 rounded-lg p-3 mb-2">
-      {texto}
-    </div>
+    <div className="border border-gray-200 rounded-lg p-3 mb-2">{texto}</div>
   );
 }
 
@@ -95,9 +93,9 @@ const [itens, setItens] = useState([
 3. Logo abaixo do `<h1>`, renderize a lista:
 
 ```jsx
-{itens.map((item) => (
-  <ItemLista key={item.id} texto={item.texto} />
-))}
+{
+  itens.map((item) => <ItemLista key={item.id} texto={item.texto} />);
+}
 ```
 
 **Resultado esperado:** três itens aparecem na tela: Arroz, Feijão e Leite.
@@ -179,13 +177,15 @@ function removerItem(id) {
 3. No `.map`, passe a função para cada item:
 
 ```jsx
-{itens.map((item) => (
-  <ItemLista
-    key={item.id}
-    texto={item.texto}
-    onRemover={() => removerItem(item.id)}
-  />
-))}
+{
+  itens.map((item) => (
+    <ItemLista
+      key={item.id}
+      texto={item.texto}
+      onRemover={() => removerItem(item.id)}
+    />
+  ));
+}
 ```
 
 **Resultado esperado:** clicar em Remover tira aquele item da lista, e só ele.
@@ -199,16 +199,16 @@ function removerItem(id) {
 1. No `App.jsx`, logo acima do `.map`, coloque:
 
 ```jsx
-{itens.length === 0 && (
-  <p className="text-gray-500">Sua lista está vazia.</p>
-)}
+{
+  itens.length === 0 && <p className="text-gray-500">Sua lista está vazia.</p>;
+}
 ```
 
 **Resultado esperado:** remova todos os itens. A mensagem aparece.
 
 ---
 
-## Bônus (não conta na nota)
+## Bônus
 
 Quem terminar antes pode fazer com que clicar no texto de um item marque como comprado, deixando-o riscado. Dica: crie uma prop `comprado` (booleana) e use uma classe `line-through` condicional, do mesmo jeito que o `FilterChip` troca as cores pela prop `ativo`.
 
@@ -224,3 +224,4 @@ Entreguem o link do repositório `lista-compras`, do jeito combinado com o profe
 - [ ] **4.** Adicionar item pelo campo e pelo botão funciona, e o campo esvazia
 - [ ] **5.** Remover tira só o item clicado
 - [ ] **6.** Mensagem "Sua lista está vazia." aparece quando a lista fica vazia
+- [ ] **7.** Bônus: clicar no texto marca como comprado, deixando riscado
